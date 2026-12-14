@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Kreatif brief listesi</title>
+<style>
+:root{--z:#f6f7f9;--k:#fff;--y:#1d2433;--s:#6b7280;--c:#e5e7eb;--v:#1f3a8a;--r:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Arial,sans-serif;background:var(--z);color:var(--y)}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}h1{font-size:22px;margin:0 0 4px}
+.alt{color:var(--s);font-size:13px;margin-bottom:18px}.filtre{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filtre button{border:1px solid var(--c);background:var(--k);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
+.filtre button.on{background:var(--v);color:#fff;border-color:var(--v)}
+.kart{background:var(--k);border:1px solid var(--c);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.ust{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.no{font-weight:700}.konu{font-weight:600}
+.etiket{font-size:12px;color:var(--s)}.gec{color:var(--r);font-weight:600}
+ul{list-style:none;padding:0;margin:10px 0 0}li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--c)}
+code{font:13px ui-monospace,Menlo,monospace;word-break:break-all}li button{border:0;background:none;color:var(--v);cursor:pointer;font-size:12px}
+.bos{color:var(--s);padding:30px 0;text-align:center}
+</style></head><body><main>
+<h1>Kreatif brief listesi</h1>
+<div class="alt">Dosyaları buradaki isimlerle kaydedin. Ölçüler 1x1, 4x5, 9x16. Güncelleme: 14.12.2026 14:25</div>
+<div class="filtre" id="f"></div><div id="l"></div>
+</main><script>
+const D=[];const bugun=new Date().toISOString().slice(0,10);
+const aylar=[...new Set(D.map(b=>b.ay))].sort().reverse();let sec=aylar[0]||"";
+const e=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function ciz(){f.innerHTML=aylar.map(a=>`<button class="${a===sec?"on":""}" onclick="sec='${a}';ciz()">${a}</button>`).join("");
+const g=D.filter(b=>b.ay===sec).reverse();
+l.innerHTML=g.length?g.map(b=>`<div class="kart"><div class="ust"><span class="no">${e(b.no)}</span><span class="konu">${e(b.konu)}</span>
+<span class="etiket">${e(b.kampanya)} · ${e(b.tur)}</span><span class="etiket ${b.teslim&&b.teslim<bugun?"gec":""}">teslim ${e(b.teslim||"-")}</span></div>
+<ul>${b.isimler.map(i=>`<li><code>${e(i)}</code><button onclick="navigator.clipboard.writeText('${i}');this.textContent='kopyalandı'">kopyala</button></li>`).join("")}</ul></div>`).join("")
+:'<div class="bos">Henüz brief yok.</div>'}
+ciz();
+</script></body></html>
