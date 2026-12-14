@@ -16,10 +16,10 @@ code{font:13px ui-monospace,Menlo,monospace;word-break:break-all}li button{borde
 .bos{color:var(--s);padding:30px 0;text-align:center}
 </style></head><body><main>
 <h1>Kreatif brief listesi</h1>
-<div class="alt">Dosyaları buradaki isimlerle kaydedin. Ölçüler 1x1, 4x5, 9x16. Güncelleme: 14.12.2026 14:25</div>
+<div class="alt">Dosyaları buradaki isimlerle kaydedin. Ölçüler 1x1, 4x5, 9x16. Güncelleme: 14.12.2026 14:58</div>
 <div class="filtre" id="f"></div><div id="l"></div>
 </main><script>
-const D=[];const bugun=new Date().toISOString().slice(0,10);
+const D=[{"no": "PLX-2612-01", "kampanya": "YEMEK · Yemek kartı lead", "platform": "META", "tur": "Görsel", "konu": "yemek kartı lead", "ay": "2026-12", "teslim": "2026-12-14", "isimler": ["PLX_META_YEMEK_yemek-karti-lead_IMG1x1_v1_2612", "PLX_META_YEMEK_yemek-karti-lead_IMG4x5_v1_2612", "PLX_META_YEMEK_yemek-karti-lead_IMG9x16_v1_2612"]}];const bugun=new Date().toISOString().slice(0,10);
 const aylar=[...new Set(D.map(b=>b.ay))].sort().reverse();let sec=aylar[0]||"";
 const e=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function ciz(){f.innerHTML=aylar.map(a=>`<button class="${a===sec?"on":""}" onclick="sec='${a}';ciz()">${a}</button>`).join("");
