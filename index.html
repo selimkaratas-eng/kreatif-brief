@@ -14,9 +14,22 @@ main{max-width:980px;margin:0 auto;padding:28px 18px 60px}h1{font-size:22px;marg
 ul{list-style:none;padding:0;margin:10px 0 0}li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--c)}
 code{font:13px ui-monospace,Menlo,monospace;word-break:break-all}li button{border:0;background:none;color:var(--v);cursor:pointer;font-size:12px}
 .bos{color:var(--s);padding:30px 0;text-align:center}
+.uret{background:var(--k);border:1px solid var(--v);border-radius:10px;padding:14px 16px;margin-bottom:22px}
+.uret h2{font-size:16px;margin:0 0 10px}.alanlar{display:flex;gap:10px;flex-wrap:wrap}
+.alanlar label{display:flex;flex-direction:column;font-size:12px;color:var(--s);gap:3px}
+.alanlar select,.alanlar input{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--c);border-radius:6px}
+#u_konu{min-width:220px}
 </style></head><body><main>
 <h1>Kreatif brief listesi</h1>
-<div class="alt">Dosyaları buradaki isimlerle kaydedin. Ölçüler 1x1, 4x5, 9x16 (PDF tek dosya). Güncelleme: 17.12.2026 15:51</div>
+<div class="alt">Dosyaları buradaki isimlerle kaydedin. Ölçüler 1x1, 4x5, 9x16 (PDF tek dosya). Güncelleme: 17.12.2026 18:09</div>
+<div class="uret"><h2>Anında isim üret</h2><div class="alanlar">
+<label>Ürün<select id="u_urun"><option value="YEMEK">Yemek</option><option value="GIDA">Gıda</option><option value="HEDIYE">Hediye</option><option value="KURUMSAL">Kurumsal</option><option value="IMAJ">Marka/İmaj</option></select></label>
+<label>Konu (kısa)<input id="u_konu" placeholder="örn. yılbaşı tasarruf"></label>
+<label>Tür<select id="u_tur"><option value="IMG">Görsel</option><option value="VID">Video</option><option value="CAR">Carousel</option><option value="PDF">PDF</option></select></label>
+<label>Varyasyon<select id="u_var"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label>Yayın ayı<select id="u_ay"></select></label></div>
+<div class="etiket" style="margin-top:8px">Form yine doldurulur; aşağıdaki liste her hafta içi sabah güncellenir.</div>
+<ul id="u_l"></ul></div>
 <div class="filtre" id="f"></div><div id="l"></div>
 </main><script>
 const D=[];const bugun=new Date().toISOString().slice(0,10);
@@ -29,4 +42,13 @@ l.innerHTML=g.length?g.map(b=>`<div class="kart"><div class="ust"><span class="n
 <ul>${b.isimler.map(i=>`<li><code>${e(i)}</code><button onclick="navigator.clipboard.writeText('${i}');this.textContent='kopyalandı'">kopyala</button></li>`).join("")}</ul></div>`).join("")
 :'<div class="bos">Henüz brief yok.</div>'}
 ciz();
+// kreatif.py konu_temizle ile aynı kural (konu_max 24)
+const TRH={"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u","Ç":"C","Ğ":"G","İ":"I","Ö":"O","Ş":"S","Ü":"U","â":"a","î":"i","û":"u","Â":"A","Î":"I","Û":"U"};
+const temizle=s=>s.replace(/[çğıöşüÇĞİÖŞÜâîûÂÎÛ]/g,c=>TRH[c]).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,24).replace(/^-+|-+$/g,"");
+function isimler(urun,konu,tur,v,ay){const yy=ay.slice(2,4)+ay.slice(5,7),o=tur==="PDF"?[""]:["1x1","4x5","9x16"],r=[];
+for(const x of o)for(let i=1;i<=v;i++)r.push(`PLX_${urun}_${temizle(konu)}_${tur}${x}_v${i}_${yy}`);return r}
+const n=new Date();for(let i=0;i<4;i++){const d=new Date(n.getFullYear(),n.getMonth()+i,1),a=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");u_ay.add(new Option(a,a))}
+function uret(){if(!temizle(u_konu.value)){u_l.innerHTML='<li class="etiket">Konu yazınca isimler burada çıkar.</li>';return}
+u_l.innerHTML=isimler(u_urun.value,u_konu.value,u_tur.value,+u_var.value,u_ay.value).map(i=>`<li><code>${i}</code><button onclick="navigator.clipboard.writeText('${i}');this.textContent='kopyalandı'">kopyala</button></li>`).join("")}
+document.querySelectorAll(".uret select,.uret input").forEach(x=>x.addEventListener("input",uret));uret();
 </script></body></html>
